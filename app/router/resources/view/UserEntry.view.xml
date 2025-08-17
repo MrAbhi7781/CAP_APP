@@ -1,0 +1,152 @@
+<mvc:View controllerName="dashboard.controller.UserEntry"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+  <Page title="User Data Entry">
+    <content>
+      <VBox class="sapUiSmallMargin">
+    
+  <!-- Personal Information -->
+        <Panel headerText="Personal Information" expandable="true" expanded="true">
+          <VBox>
+            <Label text="Full Name" />
+            <Input id="name" placeholder="Full Name" />
+ 
+            <Label text="Date of Birth" />
+            <Input id="dob" placeholder="Date of Birth" type="Date" />
+ 
+            <Label text="Age" />
+            <Input id="age" placeholder="Age" type="Number" liveChange="onAgeChange" />
+ 
+            <Label text="Gender" />
+            <Select id="gender">
+              <items>
+                <core:Item key="Male" text="Male" />
+                <core:Item key="Female" text="Female" />
+                <core:Item key="Other" text="Other" />
+              </items>
+            </Select>
+ 
+            <Label text="Marital Status" />
+            <Select id="maritalStatus">
+              <items>
+                <core:Item key="Single" text="Single" />
+                <core:Item key="Married" text="Married" />
+                <core:Item key="Widowed" text="Widowed" />
+              </items>
+            </Select>
+          </VBox>
+        </Panel>
+ 
+        <!-- Contact Details -->
+        <Panel headerText="Contact Details" expandable="true" expanded="true">
+          <VBox>
+            <Label text="Location" />
+            <Select id="location" change="onLocationChange">
+              <items>
+                <core:Item key="Dhaka" text="Dhaka" />
+                <core:Item key="Chattogram" text="Chattogram" />
+                <core:Item key="Khulna" text="Khulna" />
+                <core:Item key="Rajshahi" text="Rajshahi" />
+                <core:Item key="Sylhet" text="Sylhet" />
+                <core:Item key="Barisal" text="Barisal" />
+                <core:Item key="Rangpur" text="Rangpur" />
+                <core:Item key="Rymensingh" text="Mymensingh" />
+              </items>
+            </Select>
+ 
+            <Label text="Contact Number" />
+            <Input id="contactNumber" placeholder="Contact Number" />
+ 
+            <Label text="Email Address" />
+            <Input id="email" placeholder="Email Address" />
+ 
+            <Label text="ID Proof" />
+            <Input id="idProof" placeholder="ID Proof" />
+          </VBox>
+        </Panel>
+ 
+        <!-- Family &amp; Occupation -->
+        <Panel headerText="Family &amp; Occupation" expandable="true" expanded="true">
+          <VBox>
+            <Label text="Number of Family Members" />
+            <Input id="familyMembers" placeholder="Number of Family Members" type="Number" />
+ 
+            <Label text="Occupation" />
+            <Input id="occupation" placeholder="Occupation" />
+ 
+            <Label text="Monthly Income" />
+            <Input id="income" placeholder="Monthly Income" type="Number" />
+ 
+            <Label text="Education Level" />
+            <Input id="education" placeholder="Education Level" />
+ 
+            <Label text="Joining As" />
+            <Input id="joiningAs" placeholder="Joining As" />
+          </VBox>
+        </Panel>
+ 
+        <!-- Skills &amp; Support Needed -->
+        <Panel headerText="Skills &amp; Support Needed" expandable="true" expanded="true">
+          <VBox>
+            <Label text="Support Needed" />
+            <TextArea id="supportNeeded" placeholder="Support Needed" growing="true" growingMaxLines="5" />
+ 
+            <Label text="Languages Known" />
+            <Input id="languages" placeholder="Languages Known" />
+ 
+            <Label text="Skills" />
+            <Input id="skills" placeholder="Skills" />
+ 
+            <Label text="Availability" />
+            <Input id="availability" placeholder="Availability" />
+ 
+            <Label text="Interests" />
+            <Input id="interests" placeholder="Interests" />
+          </VBox>
+        </Panel>
+ 
+        <!-- Emergency Contact -->
+        <Panel headerText="Emergency Contact" expandable="true" expanded="true">
+          <VBox>
+            <Label text="Emergency Contact Name" />
+            <Input id="emergencyName" placeholder="Emergency Contact Name" />
+ 
+            <Label text="Relationship" />
+            <Input id="emergencyRelation" placeholder="Relationship" />
+ 
+            <Label text="Emergency Contact Number" />
+            <Input id="emergencyContact" placeholder="Emergency Contact Number" />
+          </VBox>
+        </Panel>
+ 
+        <!-- NGO Assignment -->
+        <Panel headerText="NGO Assignment" expandable="true" expanded="true">
+          <VBox>
+            <Label text="NGO Name" />
+            <Select id="NOG" enabled="false">
+              <items>
+                <core:Item key="Youth Empowerment Bangladesh" text="Youth Empowerment Bangladesh" />
+                <core:Item key="Family Support Foundation" text="Family Support Foundation" />
+                <core:Item key="Senior Care Bangladesh" text="Senior Care Bangladesh" />
+                <core:Item key="Elderly Aid Network" text="Elderly Aid Network" />
+                <core:Item key="Common NGO" text="Common NGO" />
+              </items>
+            </Select>
+          </VBox>
+        </Panel>
+      <HBox justifyContent="Center" class="sapUiSmallMarginTop">
+      <Button text="Submit" press="onSubmit" />
+      <Button text="Update" press="onUpdate" />
+      <Button
+id="adminDashboardBtn"
+text="Go to Admin Dashboard"
+press=".onNavigateToAdminDashboard"
+
+/>
+      </HBox>
+
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

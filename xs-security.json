@@ -1,0 +1,48 @@
+{
+  "xsappname": "ngo-new",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Admin",
+      "description": "Default Admin scope"
+    },
+    {
+      "name": "$XSAPPNAME.Admin1",
+      "description": "Default Read Admin1 scope"
+    },
+      
+    {
+      "name": "$XSAPPNAME.Admin2",
+      "description": "Default Read Admin2 scope"
+    },
+    {
+      "name": "$XSAPPNAME.writer",
+      "description": "Writer scope for creating users"
+    }
+  ],
+   "role-templates": [
+    {
+      "name": "Admin",
+      "description": "Default Admin role",
+      "scope-references": ["$XSAPPNAME.Admin"]
+    },
+    {
+      "name": "Admin1",
+      "description": "Default Read Admin role",
+      "scope-references": ["$XSAPPNAME.Admin1"]
+    },
+      
+    {
+      "name": "Admin2",
+      "description": "Default Read Admin role",
+      "scope-references": ["$XSAPPNAME.Admin2"]
+    },
+    {
+      "name": "Writer",
+      "description": "Can create and modify users",
+      "scope-references": ["$XSAPPNAME.writer"]
+    }
+  ],
+  "attributes": [],
+  "authorities-inheritance": false
+}

@@ -1,0 +1,231 @@
+<mvc:View
+  controllerName="dashboard.controller.AdminDashboard"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:table="sap.ui.table"
+  xmlns:viz="sap.viz.ui5.controls"
+  xmlns:viz.data="sap.viz.ui5.data"
+  xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds">
+
+  <VBox class="sapUiSmallMargin">
+
+    <!-- Header -->
+    <Title text="Super Admin Dashboard" level="H1" />
+
+    <!-- Export Button --><!-- Delete or Edit -->
+      <Button text="Export CSV" 
+       press="onExportCSV" 
+       icon="sap-icon://download" 
+       class="sapUiSmallMarginBottom" />
+
+     <Button text="Delete Selected"
+        icon="sap-icon://delete"
+        press="onDeleteSelected"
+        class="sapUiSmallMarginEnd" />
+
+      <Button text="Edit Selected"
+        icon="sap-icon://edit"
+        press="onEditSelected"
+        class="sapUiSmallMarginBottom" />
+
+     
+    <!-- Filters -->
+    <HBox class="sapUiSmallMarginBottom" justifyContent="Start">
+      <SearchField placeholder="Search by name..." liveChange="onSearch" />
+      <ComboBox selectionChange="onFilterGender">
+        <items>
+          <core:Item key="" text="All Genders" />
+          <core:Item key="Male" text="Male" />
+          <core:Item key="Female" text="Female" />
+        </items>
+      </ComboBox>
+    </HBox>
+
+    <!-- User Table -->
+    <table:Table
+      id="userTable"
+      rows="{/Users}"
+      visibleRowCount="10"
+      selectionMode="MultiToggle"
+      enableSelectAll="true"
+      filter="Application"
+      class="sapUiResponsiveMargin"
+      enableColumnReordering="true"
+      showNoData="true"
+      alternateRowColors="true">
+
+      <table:columns>
+        <!-- Example Column with enhancements -->
+
+        <table:Column width="150px" hAlign="Center" sortProperty="name" filterProperty="name">
+          <Label text="Name" tooltip="Full Name" />
+          <table:template>
+            <Text text="{name}" />
+          </table:template>
+        </table:Column>
+
+        <!-- Repeat for all other columns -->
+        <table:Column width="120px" hAlign="Center" sortProperty="dob" filterProperty="dob">
+          <Label text="Date of Birth" tooltip="Date of Birth" />
+          <table:template>
+            <Text text="{dob}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="80px" hAlign="Center" sortProperty="age" filterProperty="age">
+          <Label text="Age" tooltip="User Age" />
+          <table:template>
+            <Text text="{ path: 'age', targetType: 'any' }" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="100px" hAlign="Center" sortProperty="gender" filterProperty="gender">
+          <Label text="Gender" tooltip="Gender" />
+          <table:template>
+            <Text text="{gender}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="120px" hAlign="Center" sortProperty="location" filterProperty="location">
+          <Label text="Location" tooltip="User Location" />
+          <table:template>
+            <Text text="{location}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="130px" hAlign="Center" sortProperty="contactNumber" filterProperty="contactNumber">
+          <Label text="Contact Number" tooltip="Phone Number" />
+          <table:template>
+            <Text text="{ path: 'contactNumber', targetType: 'any' }" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="180px" hAlign="Center" sortProperty="email" filterProperty="email">
+          <Label text="Email" tooltip="Email Address" />
+          <table:template>
+            <Text text="{email}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="120px" hAlign="Center" sortProperty="idProof" filterProperty="idProof">
+          <Label text="ID Proof" tooltip="ID Document" />
+          <table:template>
+            <Text text="{idProof}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="120px" hAlign="Center" sortProperty="maritalStatus" filterProperty="maritalStatus">
+          <Label text="Marital Status" tooltip="Marital Status" />
+          <table:template>
+            <Text text="{maritalStatus}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="120px" hAlign="Center" sortProperty="familyMembers" filterProperty="familyMembers">
+          <Label text="Family Members" tooltip="Number of Family Members" />
+          <table:template>
+            <Text text="{ path: 'familyMembers', targetType: 'any' }" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="120px" hAlign="Center" sortProperty="occupation" filterProperty="occupation">
+          <Label text="Occupation" tooltip="Occupation" />
+          <table:template>
+            <Text text="{occupation}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="120px" hAlign="Center" sortProperty="income" filterProperty="income">
+          <Label text="Monthly Income" tooltip="Monthly Income" />
+          <table:template>
+            <Text text="{ path: 'income', targetType: 'any' }" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="150px" hAlign="Center" sortProperty="education" filterProperty="education">
+          <Label text="Education Level" tooltip="Education Level" />
+          <table:template>
+            <Text text="{education}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="120px" hAlign="Center" sortProperty="joiningAs" filterProperty="joiningAs">
+          <Label text="Joining As" tooltip="Joining Role" />
+          <table:template>
+            <Text text="{joiningAs}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="150px" hAlign="Center" sortProperty="supportNeeded" filterProperty="supportNeeded">
+          <Label text="Support Needed" tooltip="Support Requirements" />
+          <table:template>
+            <Text text="{supportNeeded}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="150px" hAlign="Center" sortProperty="languages" filterProperty="languages">
+          <Label text="Languages Known" tooltip="Languages Known" />
+          <table:template>
+            <Text text="{languages}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="150px" hAlign="Center" sortProperty="skills" filterProperty="skills">
+          <Label text="Skills" tooltip="Skills" />
+          <table:template>
+            <Text text="{skills}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="120px" hAlign="Center" sortProperty="availability" filterProperty="availability">
+          <Label text="Availability" tooltip="Availability" />
+          <table:template>
+            <Text text="{availability}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="180px" hAlign="Center" sortProperty="emergencyName" filterProperty="emergencyName">
+          <Label text="Emergency Contact Name" tooltip="Emergency Contact Name" />
+          <table:template>
+            <Text text="{emergencyName}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="150px" hAlign="Center" sortProperty="emergencyRelation" filterProperty="emergencyRelation">
+          <Label text="Emergency Relation" tooltip="Emergency Relation" />
+          <table:template>
+            <Text text="{emergencyRelation}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="180px" hAlign="Center" sortProperty="emergencyContact" filterProperty="emergencyContact">
+          <Label text="Emergency Contact Number" tooltip="Emergency Contact Number" />
+          <table:template>
+            <Text text="{ path: 'emergencyContact', targetType: 'any' }" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="150px" hAlign="Center" sortProperty="interests" filterProperty="interests">
+          <Label text="Interests" tooltip="User Interests" />
+          <table:template>
+            <Text text="{interests}" />
+          </table:template>
+          
+        </table:Column>
+            <table:Column width="150px" hAlign="Center" sortProperty="NOG" filterProperty="NOG">
+          <Label text="Ngo Name" tooltip="NGO NAME" />
+          <table:template>
+            <Text text="{NOG}" />
+          </table:template>
+        </table:Column>
+    
+      </table:columns>
+    </table:Table>
+
+    <!-- Statistics Panel -->
+    <Panel headerText="User Statistics" class="sapUiSmallMarginTop">
+      <Text text="(Charts and analytics will be added here)" />
+</Panel>
+  </VBox>
+</mvc:View>
