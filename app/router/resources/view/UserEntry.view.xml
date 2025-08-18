@@ -51,7 +51,7 @@
                 <core:Item key="Sylhet" text="Sylhet" />
                 <core:Item key="Barisal" text="Barisal" />
                 <core:Item key="Rangpur" text="Rangpur" />
-                <core:Item key="Rymensingh" text="Mymensingh" />
+                <core:Item key="Mymensingh" text="Mymensingh" />
               </items>
             </Select>
  

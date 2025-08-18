@@ -51,30 +51,6 @@ modules:
     disk-quota: 256M
     keep-existing-routes: true
     memory: 256M
-- name: ngo-new-app-content
-  type: com.sap.application.content
-  path: .
-  requires:
-  - name: ngo-new-repo-host
-    parameters:
-      content-target: true
-  build-parameters:
-    build-result: resources
-    requires:
-    - artifacts:
-      - dashboard.zip
-      name: dashboard
-      target-path: resources/
-- name: dashboard
-  type: html5
-  path: app/dashboard
-  build-parameters:
-    build-result: dist
-    builder: custom
-    commands:
-    - npm install
-    - npm run build:cf
-    supported-platforms: []
 resources:
 - name: ngo-new-auth
   type: org.cloudfoundry.managed-service
